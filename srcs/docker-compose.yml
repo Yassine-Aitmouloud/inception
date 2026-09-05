@@ -2,6 +2,7 @@ services:
   mariadb:
     build: 
       context: ./requirements/mariadb
+    image : mariadb:v1
     container_name: mariadb
     restart: on-failure
     env_file:
@@ -14,6 +15,7 @@ services:
   wordpress:
     build:
       context: ./requirements/wordpress
+    image: wordpress:v1
     container_name: wordpress
     restart: on-failure
     env_file:
@@ -28,10 +30,11 @@ services:
   nginx:
     build:
       context: ./requirements/nginx
+    image: nginx:v1
     container_name: nginx
     restart: on-failure
     ports:
-      - "443:443"
+      - "0.0.0.0:443:443"
     networks:
       - inception_net
     depends_on:
@@ -49,11 +52,11 @@ volumes:
     driver_opts:
       type: none
       o: bind
-      device: /home/yaaitmou/data/wordpress
+      device: /home/aniki/Desktop/data/wordpress
 
   mariadb_data:
     driver: local
     driver_opts:
       type: none
       o: bind
-      device: /home/yaaitmou/data/mariadb
+      device: /home/aniki/Desktop/data/mariadb

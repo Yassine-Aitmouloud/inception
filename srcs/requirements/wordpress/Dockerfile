@@ -19,6 +19,8 @@ COPY tools/wordpress.sh /wordpress.sh
 
 RUN chmod +x /wordpress.sh
 
+EXPOSE 9000
+
 ENTRYPOINT ["/wordpress.sh"]
 
 CMD ["/usr/sbin/php-fpm8.2", "-F"]
