@@ -1,6 +1,6 @@
 NAME        = inception
 COMPOSE_FILE    = srcs/docker-compose.yml
-DATA_PATH    = /home/aniki/Desktop/data
+DATA_PATH    = /home/yaaitmou/data
 
 all: prepare up
 
